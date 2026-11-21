@@ -25,7 +25,8 @@ modules:
         - Lilex
         - SpaceMono
         - AdwaitaMono
-        - NerdFontsSymbolsOnly
+        # is already provided by Aurora
+        # - NerdFontsSymbolsOnly
         - iA-Writer
         - Meslo
 
