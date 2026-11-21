@@ -4,13 +4,13 @@ set -ouex pipefail
 
 echo "Installing Canon drivers for Linux"
 
-# download
-curl https://gdlp01.c-wss.com/gds/8/0100008398/01/cnijfilter2-5.40-1-rpm.tar.gz -o canon.tar.gz
-tar -xzf canon.tar.gz
+FILES_DIR="${CONFIG_DIRECTORY:-/tmp/files}/canon"
+RPM_FILE="cnijfilter2-5.40-1.x86_64.rpm"
 
-# install rpm
-rpm -iv --nodigest --nofiledigest ./cnijfilter2-5.40-1-rpm/packages/cnijfilter2-5.40-1.x86_64.rpm
+# Source: https://gdlp01.c-wss.com/gds/8/0100008398/01/cnijfilter2-5.40-1-rpm.tar.gz
+# SHA256: 4905cfa47ed741ddf3a5a083dae3979b4f1b8ef54c18c7225cc4988da67aa055
 
-# remove installer
-rm canon.tar.gz
-rm -rf cnijfilter2-5.40-1-rpm
+cd "$FILES_DIR"
+
+# old rpm with no digest
+rpm -iv --nodigest --nofiledigest --nosignature "$RPM_FILE"
