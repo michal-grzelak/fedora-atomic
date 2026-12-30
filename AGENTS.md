@@ -27,6 +27,14 @@ All YAML files follow BlueBuild schemas. Reference these for structure and conve
 
 Use ONLY those schemas as others are nested specific ones.
 
+## Documentation / Context7
+
+Use the Context7 MCP server for up-to-date BlueBuild documentation before relying on memory or web scraping.
+
+- BlueBuild CLI/docs library ID: `/blue-build/cli`
+- BlueBuild modules library ID: `/blue-build/modules`
+- Look up one concept per query (e.g., "module configuration for dnf", "recipe includes", "bluebuild validate")
+
 ## Build Commands
 
 This project has **no local build/test commands** - images are built via GitHub Actions.
